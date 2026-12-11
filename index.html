@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhalashada Wanaagsan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff8fb1;
+    --purple: #7b5cff;
+    --gold: #ffd166;
+    --ink: #2b1d3a;
+    --card: rgba(255, 255, 255, 0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Poppins", system-ui, sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #2b1d3a 0%, #5a2d82 45%, #b3457a 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  /* Floating background hearts/stars */
+  .bg-deco span {
+    position: fixed;
+    bottom: -40px;
+    font-size: 18px;
+    opacity: .7;
+    animation: rise linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes rise {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 18px 60px;
+  }
+
+  /* Hero */
+  header.hero {
+    text-align: center;
+    padding: 40px 10px 20px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.15);
+    font-size: 13px;
+    letter-spacing: .5px;
+    border: 1px solid rgba(255,255,255,.25);
+  }
+  h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(44px, 9vw, 72px);
+    margin: 18px 0 6px;
+    background: linear-gradient(90deg, var(--gold), var(--pink), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.25));
+  }
+  .subtitle {
+    font-size: 17px;
+    opacity: .92;
+  }
+  .cake {
+    font-size: 64px;
+    margin-top: 10px;
+    animation: bob 2.4s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes bob {
+    50% { transform: translateY(-8px) rotate(-4deg); }
+  }
+
+  /* Countdown / name block */
+  .panel {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 22px;
+    padding: 24px 20px;
+    margin: 22px 0;
+    box-shadow: 0 10px 40px rgba(0,0,0,.2);
+    text-align: center;
+  }
+  .panel h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .panel p { opacity: .9; }
+
+  /* Gallery of 4 images */
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 22px 0;
+  }
+  .gallery figure {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: rgba(255,255,255,.08);
+    box-shadow: 0 8px 26px rgba(0,0,0,.25);
+    cursor: pointer;
+    transition: transform .35s ease;
+  }
+  .gallery figure:hover { transform: translateY(-4px) scale(1.02); }
+  .gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery figure:nth-child(1) { grid-row: span 2; aspect-ratio: auto; }
+  .gallery figcaption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 10px 12px;
+    font-size: 13px;
+    background: linear-gradient(transparent, rgba(0,0,0,.6));
+  }
+
+  /* Messages */
+  .messages {
+    display: grid;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .msg {
+    background: rgba(255,255,255,.1);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .msg.show { opacity: 1; transform: none; }
+  .msg strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: 14px; }
+
+  /* Signature & button */
+  .sign {
+    text-align: center;
+    margin: 30px 0 10px;
+    font-family: "Dancing Script", cursive;
+    font-size: 30px;
+    color: var(--pink);
+  }
+  .btn {
+    display: block;
+    margin: 18px auto 0;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(255,143,177,.45);
+    transition: transform .2s ease;
+  }
+  .btn:active { transform: scale(.96); }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    opacity: .6;
+    margin-top: 30px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(10,5,20,.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 16px;
+  }
+  .lightbox button {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px; height: 14px;
+    z-index: 60;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+
+  @media (min-width: 620px) {
+    .gallery { gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-deco" id="deco" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="badge">🎉 Maanta waa maalin gaar ah</span>
+    <h1>Dhalashada Wanaagsan! abdirahmaan</h1>
+    <p class="subtitle">Sannad cusub oo nabad, caafimaad iyo farxad leh.</p>
+    <div class="cake">🎂</div>
+  </header>
+
+  <section class="panel">
+    <h2>Abdirahmaan<span id="name"></span></h2>
+    <p>Maalinkan waxaan rabnaa inaan kuu sheegno inaad tahay qof aad u qaali ah.</p>
+    <button class="btn" id="celebrate">Farxad soo deji 🎊</button>
+  </section>
+
+  <section class="gallery" aria-label="Sawirrada">
+    <figure data-full="images/1.jpg">
+      <img src="image/1.jpeg" alt="Sawirka 1" loading="lazy">
+      <figcaption>Xusuusta koowaad</figcaption>
+    </figure>
+    <figure data-full="images/2.jpg">
+      <img src="image/2.jpeg" alt="Sawirka 2" loading="lazy">
+      <figcaption>Farxadda</figcaption>
+    </figure>
+    <figure data-full="images/3.jpg">
+      <img src="image/3.jpeg" alt="Sawirka 3" loading="lazy">
+      <figcaption>Waqtiyada wanaagsan</figcaption>
+    </figure>
+    <figure data-full="images/4.jpg">
+      <img src="image/4.jpeg" alt="Sawirka 4" loading="lazy">
+      <figcaption>Nolosha oo qurux badan</figcaption>
+    </figure>
+  </section>
+
+  <section class="messages" id="messages">
+    <div class="msg"><strong>Fariin </strong>Maalin kasta oo nolosha ku jirto waa hadiyad. Dhalashadaadu ha ahaato mid nabad iyo farxad ku buuxsamay.</div>
+    <div class="msg"><strong>Fariin </strong>Waxaad tahay qof qiimo weyn leh. Allaah ha kugu barakeeyo caafimaad, aqoon iyo guul weligaa.</div>
+    <div class="msg"><strong>Fariin </strong>Rajadaadii oo dhan ha ku gaadho, halkii aad doonaysay ha kugu tagto, sannadkan cusubna ha kuu noqdo mid aad ku farxeyso.</div>
+    <div class="msg"><strong>Fariin </strong>Xusuusta maanta ha ahaato mid aad weligaa ku xasuusato. Waxaan kuu rajeynayaa wax walba oo wanaagsan.</div>
+  </section>
+
+  <p class="sign">Jacaylka iyo duco wanaagsan</p>
+
+  <button class="btn" id="again">Mar kale</button>
+
+  <footer>Waa la sameeyay si gaar ah</footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button id="close" aria-label="Xir">×</button>
+  <img id="lightImg" src="" alt="">
+</div>
+
+<script>
+  // Floating background decorations
+  (function () {
+    const deco = document.getElementById('deco');
+    const symbols = ['✨', '💖', '🌸', '⭐', '🎈'];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement('span');
+      s.textContent = symbols[i % symbols.length];
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (12 + Math.random() * 12) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      deco.appendChild(s);
+    }
+  })();
+
+  // Reveal messages one by one when scrolled into view
+  (function () {
+    const items = document.querySelectorAll('.msg');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('show'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('show'), i * 120);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    items.forEach(el => io.observe(el));
+  })();
+
+  // Confetti
+  function confetti(count = 120) {
+    const colors = ['#ffd166', '#ff8fb1', '#7b5cff', '#ffffff', '#6ee7b7'];
+    for (let i = 0; i < count; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (2.5 + Math.random() * 2.5) + 's';
+      c.style.animationDelay = (Math.random() * 0.6) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+  document.getElementById('celebrate').addEventListener('click', () => confetti());
+  document.getElementById('again').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => confetti(80), 400);
+  });
+
+  // Personalize name from URL: ?name=Ahmed
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('name');
+    if (name) document.getElementById('name').textContent = name;
+  })();
+
+  // Lightbox for gallery
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightImg');
+    document.querySelectorAll('.gallery figure').forEach(fig => {
+      fig.addEventListener('click', () => {
+        img.src = fig.dataset.full;
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    document.getElementById('close').addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  })();
+</script>
+</body>
+</html>
